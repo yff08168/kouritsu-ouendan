@@ -8,7 +8,7 @@
  * 備考の文章は取り込んでいない。中止の年は回と年だけ（`JINGU_CHAMPIONS_CANCELLED`）。
  * ★高校の部は第4回（1973年）から。
  * ★生成時に、記事の中の整合（回の欠け・年の重複・各行の欠け）と、
- *   `jingu-games.json` の決勝との一致（24 大会。優勝校・準優勝校・スコア・出場校数）を確かめてある。
+ *   `jingu-games.json` の決勝との一致（25 大会。優勝校・準優勝校・スコア・出場校数）を確かめてある。
  * ★地区は**出典の表記のまま**（古い年は「中部」）。東京・北海道は地区も県も同じ語。
  *   都道府県で数えるときは `prefectureKey`（koshien-games.ts）で寄せること（出典は「北海道」「東京」と書く）。
  * ★校名は記事の略称（高松商・九州国際大付）。**画面で学校マスタに引くときは甲子園と同じ規則（`getSchoolNameIndex("koshien")`）。**
@@ -97,4 +97,5 @@ export const JINGU_CHAMPIONS: readonly JinguChampion[] = [
   { no: 54, year: 2023, schoolCount: 10, champion: { name: "星稜", region: "北信越", prefecture: "石川" }, score: "3-1", walkOff: false, runnerUp: { name: "作新学院", region: "関東", prefecture: "栃木" } },
   { no: 55, year: 2024, schoolCount: 10, champion: { name: "横浜", region: "関東", prefecture: "神奈川" }, score: "4-3", walkOff: false, runnerUp: { name: "広島商", region: "中国", prefecture: "広島" } },
   { no: 56, year: 2025, schoolCount: 10, champion: { name: "九州国際大付", region: "九州", prefecture: "福岡" }, score: "11-1", walkOff: false, runnerUp: { name: "神戸国際大付", region: "近畿", prefecture: "兵庫" } },
+  { no: 57, year: 2026, schoolCount: 10, champion: { name: "横浜", region: "関東", prefecture: "神奈川" }, score: "4-1", walkOff: false, runnerUp: { name: "常葉大菊川", region: "東海", prefecture: "静岡" } },
 ];

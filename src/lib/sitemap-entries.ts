@@ -449,6 +449,18 @@ async function buildSitemapGroups(): Promise<SitemapGroups> {
     3回の組と中身の作りは同じ**なので、薄いページを足すことにはならない。
     ★**1回の組までは広げない**（上の理由）。
     ★**戻すならここの数字だけ。**
+
+    ------------------------------------------------------------------
+    ★★★**しきい値を 2回以上 → 3回以上 に戻した**（2026-12-08。運営者の判断）。
+    **9月24日からの Google のスパム対策アップデートと表示の落ち込みが重なっており**
+    （Google 由来の訪問が 1日21.6 → 0.6件）、**sitemap の57%（6,690件）が `/vs/`** で、
+    **自動で作った同じ形のページが並ぶ**のは「薄い自動生成」と見られやすい。
+    ★**いまの Googlebot は1日45件前後**なので、**行列を短くして本命（大会・解説・学校）に回す**。
+    ★**ページ自体は消していない**（1回でも当たっていれば開く・リンクも生きている）。
+    **すでに登録されている2回の組は、sitemap から外れても登録されたまま**
+    （sitemap は「知らせる」ものでインデックスの有無を決めない）。
+    ★**CTR がいちばん高い種類（6.98%）を絞る**ので、**効果は数週間見て判断する**。
+    **戻すなら下の数字だけ**（2回以上で 6,690件）。
   */
   const versusDistricts = new Set(PREFECTURES.map((p) => p.slug));
   const versusPages: MetadataRoute.Sitemap = districtEntries.flatMap(([slug, district]) => {
@@ -464,7 +476,7 @@ async function buildSitemapGroups(): Promise<SitemapGroups> {
       keepLatest(pairLast, key, game.date);
     }
     return [...pairs.entries()]
-      .filter(([, n]) => n >= 2)
+      .filter(([, n]) => n >= 3)
       .map(([key]) => {
         const [x, y] = key.split("	");
         return {

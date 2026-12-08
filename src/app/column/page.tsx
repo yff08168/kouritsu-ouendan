@@ -40,8 +40,9 @@ export default function ColumnIndexPage() {
           <h1 className="text-xl font-bold text-navy-800 sm:text-2xl">コラム</h1>
         </div>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
-          運営者が球場で観た試合の内容と、思ったことを書いています。
-          試合の結果や記録は各大会のページに、ここには観た人の目で見たことを載せています。
+          {columns.some((c) => c.kind === "data")
+            ? "運営者が球場で観た試合の内容と思ったことのほか、サイトの記録をもとにした読み物を載せています。書き手は各記事に書いてあります。試合の結果や記録は各大会のページをご覧ください。"
+            : "運営者が球場で観た試合の内容と、思ったことを書いています。試合の結果や記録は各大会のページに、ここには観た人の目で見たことを載せています。"}
         </p>
       </header>
 

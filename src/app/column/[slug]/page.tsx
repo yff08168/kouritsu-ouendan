@@ -175,8 +175,17 @@ export default async function ColumnPage({ params }: Props) {
           )}
 
           <p className="mt-8 border-t border-line pt-4 text-xs leading-relaxed text-ink-faint">
-            このコラムは、{column.author}が球場で観た試合についての個人の観戦記・所感です。
-            試合の結果や記録は、各大会のページと主催者の発表をご確認ください。
+            {column.kind === "data" ? (
+              <>
+                このコラムは、{column.author}が、このサイトが収録している記録をもとに書いた読み物です。
+                球場で観た内容ではありません。数字は、各ページの記録と合わせてご確認ください。
+              </>
+            ) : (
+              <>
+                このコラムは、{column.author}が球場で観た試合についての個人の観戦記・所感です。
+                試合の結果や記録は、各大会のページと主催者の発表をご確認ください。
+              </>
+            )}
           </p>
         </div>
       </article>

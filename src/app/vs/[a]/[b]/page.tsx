@@ -123,6 +123,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: vsPath(a.slug, b.slug) },
+    /*
+      ★★★**1回しか当たっていない組は noindex**（2026-12-08。運営者の判断）。
+      **その1試合しか中身が無く、試合の結果と重なる**（約14,800組）。sitemap にも載せていない。
+      **学校ページからのリンクは残る**（`follow: true`。ページも開く）。
+      ★**2回の組は index 可のまま**（sitemap だけ3回以上）。**戻すなら `length < 2` を外す。**
+    */
+    ...(record.meetings.length < 2 ? { robots: { index: false, follow: true } } : {}),
     openGraph: { type: "article", title: `${title}｜公立応援団`, description },
   };
 }

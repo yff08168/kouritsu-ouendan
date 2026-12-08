@@ -6,7 +6,7 @@ import type { RegionalProgressBoard } from "@/lib/regional-results";
 export const REGIONAL_PROGRESS: RegionalProgressBoard = {
   "season": "autumn",
   "latestDate": "2026-11-05",
-  "generatedAt": "2026-11-20T23:03:44Z",
+  "generatedAt": "2026-12-08T00:22:26Z",
   "districts": [
     {
       "slug": "nagano",
@@ -253,9 +253,9 @@ export const REGIONAL_PROGRESS: RegionalProgressBoard = {
       "district": "兵庫",
       "state": "done",
       "season": "autumn",
-      "tournament": "2026年 秋季近畿地区高校野球 兵庫県大会",
-      "games": 53,
-      "publicGames": 44,
+      "tournament": "令和8年度秋季兵庫県高校野球大会",
+      "games": 55,
+      "publicGames": 45,
       "round": "決勝",
       "latestDate": "2026-10-10",
       "champion": {

@@ -20,9 +20,9 @@ import { formatDateLong, toDateAttr } from "@/lib/utils";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "コラム｜高校野球の観戦記と所感",
+  title: "コラム｜高校野球の観戦記と記録の読み物",
   description:
-    "公立応援団の運営者が、球場で観た試合の内容と思ったことを書いています。出場校がすべて私学の大会でも、公立高校の目線で観ます。",
+    "公立応援団の運営者が球場で観た試合の観戦記と、サイトの記録をもとにした読み物を載せています。公立高校の目線で書いています。",
   alternates: { canonical: "/column" },
 };
 

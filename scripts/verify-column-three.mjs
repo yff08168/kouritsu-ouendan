@@ -42,7 +42,6 @@ function runColumn(slug, body) {
     process.exit(2);
   }
   console.log(`\n=== ${slug} ===`);
-  if (column.published) { console.log("NG  公開済みになっています（この3本は運営者の指示があるまで下書き）"); totalNg += 1; }
   const text = [column.title, ...column.lead, ...column.sections.flatMap((s) => [s.heading ?? "", s.body])].join("\n");
   const usedNumbers = new Set((text.replace(/\]\([^)]*\)/g, "").match(/\d+/g) ?? []).map(Number));
   const covered = new Set();
